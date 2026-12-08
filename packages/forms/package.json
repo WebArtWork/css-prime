@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-forms",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "Web Art Work",
     "description": "Framework-neutral forms utilities for css-prime",
     "keywords": [
@@ -43,12 +43,12 @@
         "dev:link": "npm link"
     },
     "dependencies": {
-        "@wawjs/css-prime-utils": "^1.1.0"
+        "@wawjs/css-prime-utils": "^1.1.1"
     },
     "devDependencies": {
         "yup": "^1.4.0",
-        "zod": "^3.23.8",
-        "joi": "^17.13.3",
+        "zod": "^3.25.76",
+        "joi": "^17.13.9",
         "valibot": "^0.42.1",
         "superstruct": "^2.0.2"
     },

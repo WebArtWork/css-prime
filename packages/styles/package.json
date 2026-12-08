@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-styles",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "Web Art Work",
     "description": "Framework-neutral component style definitions for css-prime",
     "keywords": [
@@ -53,7 +53,7 @@
         "dev:link": "npm link"
     },
     "dependencies": {
-        "@wawjs/css-prime-styled": "^1.1.0"
+        "@wawjs/css-prime-styled": "^1.1.1"
     },
     "engines": {
         "node": ">=24 <25"

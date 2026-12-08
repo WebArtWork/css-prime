@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-motion",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "Web Art Work",
     "description": "Framework-neutral motion utilities for css-prime",
     "keywords": [
@@ -46,7 +46,7 @@
         "dev:link": "npm link"
     },
     "dependencies": {
-        "@wawjs/css-prime-utils": "^1.1.0"
+        "@wawjs/css-prime-utils": "^1.1.1"
     },
     "engines": {
         "node": ">=24 <25"

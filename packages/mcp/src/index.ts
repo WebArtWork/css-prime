@@ -28,7 +28,26 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 
 import { registerComponentTools, registerExampleTools, registerGuideTools, registerSearchTools } from './tools/index.js';
+import { z } from 'zod';
 import type { ComponentsData, CustomToolDefinition, PrimeMcpConfig, ToolResult } from './types.js';
+
+function toZodType(type: string): z.ZodType {
+    switch (type) {
+        case 'string':
+            return z.string();
+        case 'number':
+        case 'integer':
+            return z.number();
+        case 'boolean':
+            return z.boolean();
+        case 'array':
+            return z.array(z.unknown());
+        case 'object':
+            return z.record(z.string(), z.unknown());
+        default:
+            return z.unknown();
+    }
+}
 
 // Re-export types
 export type { Component, ComponentAPI, ComponentsData, CustomToolDefinition, EmitInfo, KeywordMapping, MethodInfo, Page, PassThroughInfo, PrimeMcpConfig, PropInfo, Section, SlotInfo, StyleInfo, TokenInfo, ToolResult } from './types.js';
@@ -82,18 +101,23 @@ export async function createPrimeMcpServer(config: PrimeMcpConfig): Promise<McpS
  */
 function registerCustomTools(server: McpServer, data: ComponentsData, customTools: CustomToolDefinition[]): void {
     for (const tool of customTools) {
-        // Convert our parameter format to MCP's expected format
-        const params: Record<string, { type: string; description: string }> = {};
+        // The SDK only accepts Zod shapes; plain JSON-like descriptors make it throw at startup.
+        const inputSchema: Record<string, z.ZodType> = {};
 
         for (const [key, value] of Object.entries(tool.parameters)) {
-            params[key] = {
-                type: value.type,
-                description: value.description
-            };
+            let schema = toZodType(value.type).describe(value.description);
+
+            if (value.default !== undefined) {
+                schema = schema.default(value.default);
+            } else if (!value.required) {
+                schema = schema.optional();
+            }
+
+            inputSchema[key] = schema;
         }
 
-        server.tool(tool.name, tool.description, params, async (args) => {
-            const result = await tool.handler(data, args as Record<string, unknown>);
+        server.registerTool(tool.name, { description: tool.description, inputSchema }, async (args: Record<string, unknown>) => {
+            const result = await tool.handler(data, args);
 
             return result as ToolResult & { [x: string]: unknown };
         });

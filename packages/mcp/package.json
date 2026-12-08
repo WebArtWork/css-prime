@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-mcp",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "Web Art Work",
     "description": "Model Context Protocol (MCP) server for css-prime",
     "keywords": [
@@ -48,7 +48,7 @@
     },
     "dependencies": {
         "@modelcontextprotocol/sdk": "^1.30.0",
-        "zod": "^3.25.76"
+        "zod": "^4.6.7"
     },
     "engines": {
         "node": ">=24 <25"
