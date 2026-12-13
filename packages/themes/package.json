@@ -54,6 +54,7 @@
         "tokens",
         "types",
         "README.md",
+        "CHANGELOG.md",
         "LICENSE"
     ],
     "scripts": {

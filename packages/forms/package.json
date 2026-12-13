@@ -33,6 +33,7 @@
         "dist",
         "umd",
         "README.md",
+        "CHANGELOG.md",
         "LICENSE"
     ],
     "scripts": {
