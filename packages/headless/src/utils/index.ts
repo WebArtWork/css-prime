@@ -3,10 +3,10 @@ import type { Logger, LoggerItem, LoggerItems } from './type';
 export function createReactiveInstance<T extends object>(obj: T): T {
     const proxy = new Proxy(obj, {
         get(target, prop: string) {
-            const val = (target as any)[prop];
+            const val = (target as Record<string, unknown>)[prop];
 
             if (typeof val === 'function') {
-                return function (...args: any[]) {
+                return function (...args: unknown[]) {
                     return val.apply(proxy, args);
                 };
             }
@@ -40,10 +40,11 @@ export function mergeAssign<T extends object>(target: T, ...sources: (Partial<T>
  * logger.info('This info message will always be logged');
  * logger.success('This success message will always be logged', { data: 'sample' });
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- callers look up log methods by name
 export const logger: Logger & { [key: string]: any } = {
     _printedMessages: new Set<string>(),
     _log(type: 'log' | 'warn' | 'error' | 'info' | 'success', ...items: LoggerItems) {
-        const list = Array.isArray(items[0]) && Array.isArray((items[0] as any)[0]) ? (items as LoggerItem[][]).flat() : Array.isArray(items[0]) ? (items as LoggerItem[]) : [items as LoggerItem];
+        const list = Array.isArray(items[0]) && Array.isArray((items[0] as unknown[])[0]) ? (items as LoggerItem[][]).flat() : Array.isArray(items[0]) ? (items as LoggerItem[]) : [items as LoggerItem];
 
         list.forEach(([condOrMsg, msg, ...args]) => {
             const condition = typeof condOrMsg === 'boolean' ? condOrMsg : true;
@@ -54,6 +55,7 @@ export const logger: Logger & { [key: string]: any } = {
 
             logger._printedMessages.add(key);
 
+            /* eslint-disable no-console -- the logger prints to the console by design */
             switch (type) {
                 case 'log':
                     console.log(message, ...args);
@@ -71,6 +73,7 @@ export const logger: Logger & { [key: string]: any } = {
                     console.log(`✅ [PRIME_SUCCESS] ${message}`, ...args);
                     break;
             }
+            /* eslint-enable no-console */
         });
     },
     log(...items: LoggerItems) {

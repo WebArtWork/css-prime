@@ -20,6 +20,7 @@ export const dt = (...args: Parameters<typeof dtwt> extends [unknown, ...infer R
     return dtwt(Theme.getTheme(), ...args);
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- theme presets are untyped objects that users provide
 export const dtwt = (theme: any = {}, tokenPath: string, fallback?: string, type?: string) => {
     if (tokenPath) {
         const { variable: VARIABLE, options: OPTIONS } = Theme.defaults || {};

@@ -1,6 +1,7 @@
 import isFunction from './isFunction';
 import isNotEmpty from './isNotEmpty';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- resolves a field of any shape of data; callers use the result as any
 export default function resolveFieldData(data: any, field: any): any {
     if (!data || !field) {
         // short circuit if there is nothing to resolve

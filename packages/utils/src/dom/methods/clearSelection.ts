@@ -1,6 +1,6 @@
 export default function clearSelection(): void {
     if (window.getSelection) {
-        const selection: any = window.getSelection() || {};
+        const selection = (window.getSelection() || {}) as Selection;
 
         if (selection.empty) {
             selection.empty();

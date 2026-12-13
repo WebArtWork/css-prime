@@ -1,3 +1,4 @@
+/* global console */
 import fs from 'fs-extra';
 import { globSync } from 'glob';
 import { all as knownProperties } from 'known-css-properties';

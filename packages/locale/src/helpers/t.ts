@@ -19,7 +19,7 @@ export const $t = (key: string, ...args: unknown[]) => {
                     msg = (msg as string).replaceAll(`{${key}}`, value);
                 });
             } else {
-                msg = (msg as string).replaceAll(`{${i}}`, arg as any);
+                msg = (msg as string).replaceAll(`{${i}}`, arg as string);
             }
         });
     }

@@ -151,7 +151,7 @@ Audit every root script and keep only workflows we actually use.
 
 Before feature development, establish a clean baseline.
 
-- [ ] Make `pnpm lint` pass.
+- [x] Make `npm run lint` pass (2026-12-13, also on Windows; CI runs it).
 - [ ] Make `pnpm format:check` pass.
 - [ ] Make `pnpm type:check` pass.
 - [ ] Make unit tests pass.

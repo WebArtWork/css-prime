@@ -16,8 +16,9 @@ npm run release:check
 ```
 
 This runs linting, formatting, type checking, tests, the production dependency audit and the build. CI
-runs the same checks except lint: on Windows the lint globs match nothing, so the sources still have
-lint errors (on Linux `npm run lint` reports them). Lint joins CI once they are fixed.
+runs the same checks. The lint globs are quoted so ESLint expands them itself and they match the same
+files on Windows and Linux. Where a public API needs `any`, disable `no-explicit-any` with a reason
+(`-- reason`) on that line or file; elsewhere use `unknown` and narrow it.
 
 ## Pull requests and releases (agents open them)
 

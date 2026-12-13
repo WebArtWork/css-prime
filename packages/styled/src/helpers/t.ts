@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- theme presets, tokens and options are untyped objects that users provide */
 import { mergeKeys } from '@wawjs/css-prime-utils/object';
 import Theme from '../config/index';
 

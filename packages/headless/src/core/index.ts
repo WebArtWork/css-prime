@@ -7,13 +7,14 @@ export function defineComponent<TRefs, TProps, TState, TEmits, TExpose>(name: st
     logger.clearCache();
 
     return (options: Options<TRefs, TProps, TState, TEmits> = {}): ComponentInstance<TRefs, TProps, TState, TExpose> => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the exposed members are merged in later by defineExpose
         const instance: ComponentInstance<TRefs, TProps, TState, any> = {
             name: name || 'UnknownComponent',
             $refs: options.refs,
             $props: options.props,
             $state: options.state,
             $update: (fn: (prev: Options<TRefs, TProps, TState, TEmits>) => Options<TRefs, TProps, TState, TEmits>) => {
-                const { refs, props, state, emits } = fn({
+                const { refs, props, state } = fn({
                     refs: instance.$refs,
                     props: instance.$props,
                     state: instance.$state,
@@ -57,9 +58,9 @@ export function defineComponent<TRefs, TProps, TState, TEmits, TExpose>(name: st
 
                 return instance as ComponentInstance<TRefs, TProps, TState, TExpose & typeof expose>;
             },
-            defineEmits: (emits) => {
-                return (event, ...args: any[]) => {
-                    const handler = (options.emits as any)?.[toCamelCase(event as string)] as any; // @todo - update type
+            defineEmits: () => {
+                return (event, ...args: unknown[]) => {
+                    const handler = (options.emits as Record<string, ((...args: unknown[]) => void) | undefined> | undefined)?.[toCamelCase(event as string)]; // @todo - update type
 
                     if (handler) handler(...args);
                 };
@@ -68,7 +69,7 @@ export function defineComponent<TRefs, TProps, TState, TEmits, TExpose>(name: st
                 const definedLogs = resolve(logs) ?? {};
 
                 Object.keys(definedLogs).forEach((key) => {
-                    const logMethod = (logger as any)[key];
+                    const logMethod = logger[key];
 
                     if (logMethod && definedLogs[key as keyof typeof definedLogs]) {
                         logMethod(...(definedLogs[key as keyof typeof definedLogs] as LoggerItems));

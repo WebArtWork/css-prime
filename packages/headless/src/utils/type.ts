@@ -1,4 +1,4 @@
-export type LoggerItem = [conditionOrMessage?: boolean | string, messageOrArg?: string, ...args: any[]];
+export type LoggerItem = [conditionOrMessage?: boolean | string, messageOrArg?: string, ...args: unknown[]];
 export type LoggerItems = LoggerItem | LoggerItem[] | LoggerItem[][];
 
 export interface Logger {

@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- theme presets, tokens and options are untyped objects that users provide */
 import { getKeyValue, isArray, isNotEmpty, isNumber, isObject, isString, matchRegex, toKebabCase } from '@wawjs/css-prime-utils/object';
 
 export const EXPR_REGEX = /{([^}]*)}/g; // Exp: '{a}', '{a.b}', '{a.b.c}' etc.
-export const CALC_REGEX = /(\d+\s+[\+\-\*\/]\s+\d+)/g;
+export const CALC_REGEX = /(\d+\s+[+\-*/]\s+\d+)/g;
 export const VAR_REGEX = /var\([^)]+\)/g;
 
 export function toTokenKey(str: string): string {
@@ -18,7 +19,7 @@ export function merge(value1: any, value2: any): void {
 
 export function toValue(value: any): any {
     // Check for Figma ($value-$type)
-    return isObject(value) && value.hasOwnProperty('$value') && value.hasOwnProperty('$type') ? (value as any).$value : value;
+    return isObject(value) && Object.hasOwn(value, '$value') && Object.hasOwn(value, '$type') ? (value as any).$value : value;
 }
 
 export function toUnit(value: string, variable: string = ''): string {
@@ -53,6 +54,7 @@ export function hasOddBraces(str: string = ''): boolean {
     return (openBraces + closeBraces) % 2 !== 0;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- `variable` is unused but keeps the positions of the public parameters
 export function getVariableValue(value: any, variable: string = '', prefix: string = '', excludedKeyRegexes: RegExp[] = [], fallback?: string): string | undefined {
     if (isString(value)) {
         const val = value.trim();

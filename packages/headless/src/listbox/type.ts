@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- listbox options, values and element refs are of any type the caller provides (see the @todo below) */
 import type { ComponentInstance, Options } from '../core/type';
 
 // @todo - replace any with UIElement

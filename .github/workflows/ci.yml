@@ -68,8 +68,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      # `npm run release:check` without `lint`: the sources have lint errors that were never seen,
-      # because on Windows the lint globs match nothing. Add `npm run lint` here once they are fixed.
+      - name: Lint
+        run: npm run lint
       - name: Check the types
         run: npm run type:check
       - name: Test

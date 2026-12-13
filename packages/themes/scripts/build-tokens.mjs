@@ -1,3 +1,4 @@
+/* global console */
 import fs from 'fs';
 import path from 'path';
 import * as prettier from 'prettier';

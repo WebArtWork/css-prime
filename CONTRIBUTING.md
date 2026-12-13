@@ -14,7 +14,7 @@
 Run them from the repository root.
 
 - `npm run release:check`: lint, format, types, tests, the production dependency audit and the build. CI
-  runs all of it except lint, which still fails on the sources (on Windows its globs match nothing).
+  runs all of it.
 - `npm run build:packages`: build every package.
 - `npm run playground:dev`: the playground app.
 - `npm run changeset`: add a changeset interactively.
@@ -35,7 +35,7 @@ Every change reaches npm the same way. Apps and ngx-prime then find each change 
    releases a patch.
 4. **Open the pull request** against `master` and fill in the template: what changes, packages, migration,
    testing. The title is a conventional commit (`fix(styled): ...`).
-5. **CI** runs the checks of `npm run release:check` (lint not yet), checks that a changeset is there and shows it in the run summary.
+5. **CI** runs the checks of `npm run release:check`, checks that a changeset is there and shows it in the run summary.
    pkg.pr.new publishes preview packages ngx-prime or an app can install before the release.
 6. **Review and merge** (squash). The changesets wait on `master`.
 7. **Release pull request.** The Release workflow opens or updates "chore(release): publish". It bumps the

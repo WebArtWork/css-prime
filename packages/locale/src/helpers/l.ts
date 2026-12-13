@@ -1,8 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- translation messages are user-defined values of any shape */
 import Locale from '../config';
 import type { LocaleInstance, LocaleOptions } from '../types';
 
 export const $l = (options?: LocaleOptions) => {
-    options && Locale.init(options);
+    if (options) {
+        Locale.init(options);
+    }
 
     return {
         get(lang?: string): Record<string, any> | undefined {

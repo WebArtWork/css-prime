@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- translation messages are user-defined values of any shape */
 import { mergeKeys } from '@wawjs/css-prime-utils/object';
 import LocaleService from '../service';
 import type { LocaleInstance, LocaleOptions } from '../types';
@@ -27,7 +28,11 @@ export default {
         return this;
     },
     update(lang: string, locale: Record<string, any> = {}): LocaleInstance {
-        this._locales.has(lang) ? this._locales.set(lang, mergeKeys(this._locales.get(lang) as any, locale)) : this.add(lang, locale);
+        if (this._locales.has(lang)) {
+            this._locales.set(lang, mergeKeys(this._locales.get(lang) as any, locale));
+        } else {
+            this.add(lang, locale);
+        }
 
         return this;
     },
