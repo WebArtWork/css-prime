@@ -19,6 +19,7 @@ See [ROADMAP.md](./ROADMAP.md) for the current state of the project and what's p
 - `@wawjs/css-prime-motion`
 - `@wawjs/css-prime-styled`
 - `@wawjs/css-prime-styles`
+- `@wawjs/css-prime-tailwind`
 - `@wawjs/css-prime-themes`
 - `@wawjs/css-prime-utils`
 
@@ -27,12 +28,12 @@ See [ROADMAP.md](./ROADMAP.md) for the current state of the project and what's p
 Install only the packages your integration needs. For example:
 
 ```bash
-pnpm add @wawjs/css-prime-styled @wawjs/css-prime-styles @wawjs/css-prime-themes @wawjs/css-prime-utils
+npm install @wawjs/css-prime-styled @wawjs/css-prime-styles @wawjs/css-prime-themes @wawjs/css-prime-utils
 ```
 
-The first stable css-prime package set is `1.0.0`. The `headless` package remains
-experimental at `0.1.0`. See [RELEASING.md](./RELEASING.md)
-for the manual npm release process and [NOTICE.md](./NOTICE.md) for the PrimeUIX `0.7.0`
+Each package has its own version; the `headless` package is experimental (`0.x`). Every change
+ships through a pull request with a changeset, and merging the "chore(release): publish" pull request
+publishes to npm with provenance (see [CONTRIBUTING.md](./CONTRIBUTING.md)). See [NOTICE.md](./NOTICE.md) for the PrimeUIX `0.7.0`
 compatibility baseline.
 
 ## Attribution
@@ -43,4 +44,4 @@ css-prime is not affiliated with, sponsored by, or endorsed by PrimeTek Informat
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT, see [LICENSE](./LICENSE).
