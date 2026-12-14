@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- translation messages are user-defined values of any shape */
 export interface LocaleOptions {
     /**
      * The current language

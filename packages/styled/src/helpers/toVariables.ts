@@ -15,6 +15,7 @@ export interface toVariableOutput {
     css: string;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- theme presets are untyped objects that users provide
 export default function (theme: any, options: toVariableOptions = {}): toVariableOutput {
     const VARIABLE = Theme.defaults.variable;
     const { prefix = VARIABLE.prefix, selector = VARIABLE.selector, excludedKeyRegex = VARIABLE.excludedKeyRegex } = options;

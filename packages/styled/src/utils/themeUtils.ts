@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- theme presets, tokens and options are untyped objects that users provide */
 import { isEmpty, isNotEmpty, isObject, matchRegex, minifyCSS, resolve } from '@wawjs/css-prime-utils/object';
 import { dt, toVariables } from '../helpers/index';
 import { CALC_REGEX, EXPR_REGEX, getRule, toTokenKey, VAR_REGEX } from './sharedUtils';
@@ -46,7 +47,7 @@ export default {
     _toVariables(theme: any, options: any) {
         return toVariables(theme, { prefix: options?.prefix });
     },
-    getCommon({ name = '', theme = {}, params, set, defaults }: any) {
+    getCommon({ name = '', theme = {}, set, defaults }: any) {
         const { preset, options } = theme;
         let primitive_css, primitive_tokens, semantic_css, semantic_tokens, global_css, global_tokens, style;
 
@@ -107,7 +108,7 @@ export default {
             style
         };
     },
-    getPreset({ name = '', preset = {}, options, params, set, defaults, selector }: any) {
+    getPreset({ name = '', preset = {}, options, set, defaults, selector }: any) {
         let p_css, p_tokens, p_style;
 
         if (isNotEmpty(preset) && options.transform !== 'strict') {
@@ -159,6 +160,7 @@ export default {
     getColorSchemeOption(options: any, defaults: any) {
         return this.applyDarkColorScheme(options) ? this.regex.resolve(options.darkModeSelector === true ? defaults.options.darkModeSelector : (options.darkModeSelector ?? defaults.options.darkModeSelector)) : [];
     },
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- `defaults` is unused but keeps the positions of the parameters
     getLayerOrder(name: string, options: any = {}, params: any, defaults: any) {
         const { cssLayer } = options;
 
@@ -201,6 +203,7 @@ export default {
     createTokens(obj: any = {}, defaults: any, parentKey: string = '', parentPath: string = '', tokens: any = {}) {
         const computedFn = function (this: any, colorScheme: string, tokenPathMap: any = {}, stack: string[] = []) {
             if (stack.includes(this.path)) {
+                // eslint-disable-next-line no-console -- report a broken token reference to the developer
                 console.warn(`Circular reference detected at ${this.path}`);
 
                 return {
@@ -224,6 +227,7 @@ export default {
                     const refToken = this.tokens[refPath];
 
                     if (!refToken) {
+                        // eslint-disable-next-line no-console -- report a broken token reference to the developer
                         console.warn(`Token not found for path: ${refPath}`);
 
                         return `__UNRESOLVED__`;
@@ -349,7 +353,9 @@ export default {
                     order: 'primeui'
                 };
 
-                isObject(cssLayer) && (layerOptions.name = resolve((cssLayer as any).name, { name, type }));
+                if (isObject(cssLayer)) {
+                    layerOptions.name = resolve((cssLayer as any).name, { name, type });
+                }
 
                 if (isNotEmpty(layerOptions.name)) {
                     css = getRule(`@layer ${layerOptions.name}`, css);

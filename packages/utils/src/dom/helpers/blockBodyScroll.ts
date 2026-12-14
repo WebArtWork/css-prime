@@ -10,7 +10,10 @@ export default function blockBodyScroll(option: string | BlockBodyScrollOptions 
     if (typeof option === 'string') {
         addClass(document.body, option || 'p-overflow-hidden');
     } else {
-        option?.variableName && document.body.style.setProperty(option.variableName, calculateBodyScrollbarWidth() + 'px');
+        if (option?.variableName) {
+            document.body.style.setProperty(option.variableName, calculateBodyScrollbarWidth() + 'px');
+        }
+
         addClass(document.body, option?.className || 'p-overflow-hidden');
     }
 }

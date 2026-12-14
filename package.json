@@ -53,8 +53,8 @@
         "security:check": "npm audit --omit=dev --audit-level=high",
         "format": "prettier --write \"**/*.{js,mjs,ts,mts,d.ts}\"",
         "format:check": "prettier --check \"**/*.{js,mjs,ts,mts,d.ts}\" ",
-        "lint": "eslint packages/*/src packages/*/scripts apps/*/src apps/*/scripts scripts packages/*/*.config.* *.config.* --no-error-on-unmatched-pattern",
-        "lint:fix": "eslint packages/*/src packages/*/scripts apps/*/src apps/*/scripts scripts packages/*/*.config.* *.config.* --no-error-on-unmatched-pattern --fix"
+        "lint": "eslint \"packages/*/src/**\" \"packages/*/scripts/**\" \"apps/*/src/**\" \"apps/*/scripts/**\" \"scripts/**\" \"packages/*/*.config.*\" \"*.config.*\" --no-error-on-unmatched-pattern",
+        "lint:fix": "eslint \"packages/*/src/**\" \"packages/*/scripts/**\" \"apps/*/src/**\" \"apps/*/scripts/**\" \"scripts/**\" \"packages/*/*.config.*\" \"*.config.*\" --no-error-on-unmatched-pattern --fix"
     },
     "overrides": {
         "@hono/node-server": "^1.19.10",

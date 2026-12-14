@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- listbox options and values are of any type the caller provides */
 import { equals, findLastIndex, findSingle, focus, getFirstFocusableElement, isElement, isNotEmpty, isPrintableCharacter, isString, resolveFieldData } from '@wawjs/css-prime-utils';
 import { defineComponent } from '../core';
 import { nextFrame } from '../utils';
@@ -134,7 +135,7 @@ export const createListbox = defineComponent<ListboxRefs, ListboxProps, ListboxS
         scrollInView(focusedOptionIndex);
     };
 
-    const onListBlur = (event: FocusEvent) => {
+    const onListBlur = () => {
         $emit('focused-change', false);
         $emit('focused-option-index-change', -1);
 
@@ -211,9 +212,17 @@ export const createListbox = defineComponent<ListboxRefs, ListboxProps, ListboxS
             return;
         }
 
-        $props.selectionMode === 'multiple' ? onOptionSelectMultiple(event, option) : onOptionSelectSingle(event, option);
+        if ($props.selectionMode === 'multiple') {
+            onOptionSelectMultiple(event, option);
+        } else {
+            onOptionSelectSingle(event, option);
+        }
+
         optionTouched = false;
-        index !== -1 && $emit('focused-option-index-change', index);
+
+        if (index !== -1) {
+            $emit('focused-option-index-change', index);
+        }
     };
 
     const onOptionMouseDown = (event: MouseEvent, index: number) => {
@@ -284,8 +293,13 @@ export const createListbox = defineComponent<ListboxRefs, ListboxProps, ListboxS
     };
 
     const onOptionSelectRange = (event: MouseEvent | KeyboardEvent, start = -1, end = -1) => {
-        start === -1 && (start = findNearestSelectedOptionIndex(end, true));
-        end === -1 && (end = findNearestSelectedOptionIndex(start));
+        if (start === -1) {
+            start = findNearestSelectedOptionIndex(end, true);
+        }
+
+        if (end === -1) {
+            end = findNearestSelectedOptionIndex(start);
+        }
 
         if (start !== -1 && end !== -1) {
             const rangeStart = Math.min(start, end);
@@ -370,7 +384,9 @@ export const createListbox = defineComponent<ListboxRefs, ListboxProps, ListboxS
     };
 
     const onArrowLeftKey = (event: KeyboardEvent, pressedInInputText = false) => {
-        pressedInInputText && $emit('focused-option-index-change', -1);
+        if (pressedInInputText) {
+            $emit('focused-option-index-change', -1);
+        }
     };
 
     const onHomeKey = (event: KeyboardEvent, pressedInInputText = false) => {

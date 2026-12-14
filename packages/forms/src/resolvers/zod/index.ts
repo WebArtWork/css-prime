@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- this resolver passes schemas, options and errors of a third-party validation library through untyped */
 import { toValues } from '@wawjs/css-prime-forms/utils';
 import { isNotEmpty } from '@wawjs/css-prime-utils';
 import type { ParseParams, Schema } from 'zod';

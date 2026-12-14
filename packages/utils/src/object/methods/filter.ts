@@ -1,6 +1,6 @@
 import resolveFieldData from './resolveFieldData';
 
-export default function filter<T = any>(value: T[], fields: string[], filterValue: string): T[] {
+export default function filter<T = unknown>(value: T[], fields: string[], filterValue: string): T[] {
     const filteredItems = [];
 
     if (value) {

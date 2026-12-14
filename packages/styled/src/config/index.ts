@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- theme presets, tokens and options are untyped objects that users provide */
 import ThemeService from '../service/index';
 import { ThemeUtils } from '../utils/index';
 
@@ -140,7 +141,10 @@ export default {
             this._loadingStyles.delete(name);
 
             ThemeService.emit(`theme:${name}:load`, event); // Exp: ThemeService.emit('theme:panel-style:load', event)
-            !this._loadingStyles.size && ThemeService.emit('theme:load');
+
+            if (!this._loadingStyles.size) {
+                ThemeService.emit('theme:load');
+            }
         }
     }
 };
