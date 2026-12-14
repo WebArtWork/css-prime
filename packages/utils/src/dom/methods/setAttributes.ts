@@ -2,7 +2,8 @@ import isElement from './isElement';
 
 type AttributesElement = HTMLElement & { $attrs?: Record<string, unknown> };
 
-export default function setAttributes(element: HTMLElement, attributes: { [key: string]: unknown } = {}): void {
+// `object`, not an index signature, so interface-typed attribute objects keep compiling.
+export default function setAttributes(element: HTMLElement, attributes: object = {}): void {
     if (isElement(element)) {
         const computedStyles = (rule: string, value: unknown): string[] => {
             const styles = (element as AttributesElement)?.$attrs?.[rule] ? [(element as AttributesElement)?.$attrs?.[rule]] : [];
@@ -33,7 +34,7 @@ export default function setAttributes(element: HTMLElement, attributes: { [key: 
                 if (matchedEvent) {
                     element.addEventListener(matchedEvent[1].toLowerCase(), value as EventListenerOrEventListenerObject);
                 } else if (key === 'p-bind' || key === 'pBind') {
-                    setAttributes(element, value as { [key: string]: unknown });
+                    setAttributes(element, value as object);
                 } else {
                     value = key === 'class' ? [...new Set(computedStyles('class', value))].join(' ').trim() : key === 'style' ? computedStyles('style', value).join(';').trim() : value;
                     (element as AttributesElement).$attrs = (element as AttributesElement).$attrs || {};
