@@ -11,6 +11,7 @@
         "composition utilities"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/WebArtWork/css-prime/tree/master/packages/motion#readme",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/WebArtWork/css-prime.git",
@@ -36,6 +37,8 @@
     "files": [
         "dist",
         "README.md",
+        "AI.md",
+        "BREAKING.md",
         "CHANGELOG.md",
         "LICENSE"
     ],

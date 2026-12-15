@@ -11,6 +11,7 @@
         "theme"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/WebArtWork/css-prime/tree/master/packages/tailwind#readme",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/WebArtWork/css-prime.git",
@@ -39,11 +40,13 @@
         "theme",
         "utils",
         "README.md",
+        "AI.md",
+        "BREAKING.md",
         "CHANGELOG.md",
         "LICENSE"
     ],
     "peerDependencies": {
-        "tailwindcss": ">=4.0.0"
+        "tailwindcss": "^4.0.0"
     },
     "engines": {
         "node": ">=24 <25"
