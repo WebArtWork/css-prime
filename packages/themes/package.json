@@ -10,6 +10,7 @@
         "design tokens"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/WebArtWork/css-prime/tree/master/packages/themes#readme",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/WebArtWork/css-prime.git",
@@ -54,6 +55,8 @@
         "tokens",
         "types",
         "README.md",
+        "AI.md",
+        "BREAKING.md",
         "CHANGELOG.md",
         "LICENSE"
     ],
