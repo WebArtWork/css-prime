@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-headless",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "Web Art Work",
     "description": "Experimental framework-neutral headless utilities for css-prime",
     "keywords": [

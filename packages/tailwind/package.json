@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-tailwind",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "author": "Web Art Work",
     "description": "Tailwind CSS 4 theme for css-prime: primary and surface colors from the active preset, animations and enter/leave utilities",
     "keywords": [

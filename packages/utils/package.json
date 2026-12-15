@@ -1,6 +1,6 @@
 {
     "name": "@wawjs/css-prime-utils",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "author": "Web Art Work",
     "description": "Framework-neutral utility functions and helpers for css-prime",
     "keywords": [
